@@ -74,6 +74,25 @@ services:
     networks:
       - network
 
+  mitmproxy:
+    image: mitmproxy/mitmproxy
+    container_name: mitmproxy
+    restart: always
+    environment:
+      - PYTHONUNBUFFERED=1
+    tty: true
+    ports:
+      - "8081:8081"   # mitmweb visual web UI
+      - "3000:8080"   # incoming traffic routed to api:3000
+    command: >
+      mitmweb
+      --web-host 0.0.0.0
+      --set block_global=false
+      --set web_password=admin
+      --mode reverse:http://api:3000
+    networks:
+      - network
+
 #----------------------------------- VOLUMES -----------------------------------
 
 volumes:
